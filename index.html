@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Только для тебя</title>
+    <meta
+      name="description"
+      content="Премиальный персональный сайт-подарок с интро, анимациями, музыкой и скрытыми сообщениями."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <div class="aurora aurora--left" aria-hidden="true"></div>
+    <div class="aurora aurora--right" aria-hidden="true"></div>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+
+    <div class="intro intro--active" id="intro">
+      <div class="intro__halo"></div>
+      <button class="intro__button" id="openExperience" type="button" aria-label="Открыть сайт-подарок">
+        <span class="intro__label">нажми, чтобы открыть</span>
+        <strong>Это создано только для одного человека</strong>
+        <small>со звуком, светом и несколькими секретами</small>
+      </button>
+    </div>
+
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">sound: on</button>
+
+    <main class="page" id="page">
+      <section class="hero section">
+        <div class="hero__copy reveal">
+          <p class="eyebrow">персональный цифровой подарок</p>
+          <h1>Не просто сайт. Маленькая вселенная, в которой всё говорит о тебе.</h1>
+          <p class="hero__lead">
+            Здесь собраны чувства, свет, кадры, паузы и то состояние, которое невозможно упаковать в обычные слова.
+            Это не шаблон. Это опыт, созданный специально для одного человека.
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#chapters">Пройти историю</a>
+            <button class="button button--ghost" id="pulseMessage" type="button">Открыть первый импульс</button>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal reveal--delay">
+          <div class="hero-card tilt-card" data-tilt>
+            <div class="hero-card__shine"></div>
+            <img src="photo0.png" alt="Особенный момент" />
+            <div class="hero-card__content">
+              <span>luxury memory frame</span>
+              <strong>Когда один взгляд ощущается дороже сотни слов.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapters section" id="chapters">
+        <div class="section-heading reveal">
+          <p class="eyebrow">история</p>
+          <h2>Несколько глав. Каждая открывается только после прикосновения.</h2>
+        </div>
+
+        <div class="chapter-grid">
+          <article class="chapter-card reveal is-open" data-card>
+            <button class="chapter-card__trigger" type="button" aria-expanded="true">
+              <span>01</span>
+              <strong>Момент, с которого всё стало другим</strong>
+            </button>
+            <div class="chapter-card__body">
+              <p>Иногда важное начинается тихо. Без спецэффектов. Просто в один момент мир вдруг меняет тон и становится глубже.</p>
+              <img src="photo5.png" alt="Тёплая эмоция" />
+            </div>
+          </article>
+
+          <article class="chapter-card reveal" data-card>
+            <button class="chapter-card__trigger" type="button" aria-expanded="false">
+              <span>02</span>
+              <strong>Те разговоры, после которых внутри становилось светлее</strong>
+            </button>
+            <div class="chapter-card__body">
+              <p>Есть люди, после которых остаётся шум. А есть человек, после которого остаётся чувство дома. Это про тебя.</p>
+              <img src="photo3.png" alt="Разговоры и тепло" />
+            </div>
+          </article>
+
+          <article class="chapter-card reveal" data-card>
+            <button class="chapter-card__trigger" type="button" aria-expanded="false">
+              <span>03</span>
+              <strong>Редкие кадры, которые не хочется листать дальше</strong>
+            </button>
+            <div class="chapter-card__body">
+              <p>Некоторые фотографии не просто сохраняют момент. Они сохраняют состояние. И потом возвращают в него с одного взгляда.</p>
+              <img src="photo8.png" alt="Важный кадр" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="cinema section">
+        <div class="cinema__text reveal">
+          <p class="eyebrow">видео / анимация</p>
+          <h2>Этот блок можно превратить в личное видео-письмо.</h2>
+          <p>
+            Пока здесь работает атмосферная анимация и световая драматургия. Если захочешь добавить видео, достаточно положить файл
+            `memory.mp4` в папку `пример 4` и нажать кнопку ниже.
+          </p>
+          <button class="button button--secondary" id="toggleCinema" type="button">Переключить режим</button>
+        </div>
+
+        <div class="cinema__stage reveal reveal--delay">
+          <div class="cinema-screen cinema-screen--animated" id="cinemaScreen">
+            <video class="cinema-video" id="memoryVideo" playsinline loop preload="metadata" hidden>
+              <source src="memory.mp4" type="video/mp4" />
+            </video>
+            <div class="cinema-orbit cinema-orbit--one"></div>
+            <div class="cinema-orbit cinema-orbit--two"></div>
+            <div class="cinema-center">
+              <span>cinematic mode</span>
+              <strong>Если бы чувство можно было показать как фильм, он выглядел бы так.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery section">
+        <div class="section-heading reveal">
+          <p class="eyebrow">касания</p>
+          <h2>Наведи на кадр и посмотри, что он раскрывает.</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="memory-card reveal">
+            <img src="photo7.png" alt="Нежный кадр" />
+            <figcaption>
+              <strong>Спокойствие</strong>
+              <p>То редкое состояние, когда рядом не нужно казаться лучше. Можно просто быть.</p>
+            </figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <img src="photo0.png" alt="Сильная эмоция" />
+            <figcaption>
+              <strong>Притяжение</strong>
+              <p>Не громкое, не показное. То самое тихое притяжение, которое ощущается сильнее всего.</p>
+            </figcaption>
+          </figure>
+          <figure class="memory-card reveal">
+            <img src="photo5.png" alt="Мягкий свет" />
+            <figcaption>
+              <strong>Свет</strong>
+              <p>Иногда человек просто входит в жизнь и меняет её температуру.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="secret section">
+        <div class="secret__layout reveal">
+          <div>
+            <p class="eyebrow">скрытое</p>
+            <h2>Здесь есть сообщение, которое не видно сразу.</h2>
+            <p>
+              Нажми на созвездие три раза. Некоторые вещи должны открываться не мгновенно, а как что-то действительно ценное.
+            </p>
+          </div>
+          <button class="constellation" id="constellation" type="button" aria-label="Открыть скрытое сообщение">
+            <span></span><span></span><span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="secret-message" id="secretMessage" aria-live="polite">
+          <p>Если читать между строк, весь этот сайт говорит только одно: ты очень важна.</p>
+        </div>
+      </section>
+
+      <section class="finale section">
+        <div class="finale-card reveal">
+          <p class="eyebrow">финал</p>
+          <h2>Спасибо за то, что рядом с тобой даже тишина становится красивой.</h2>
+          <p>
+            Этот экран заканчивается. Но ощущение, ради которого он сделан, должно остаться чуть дольше. Как мягкое свечение после того,
+            что по-настоящему тронуло.
+          </p>
+          <button class="button button--primary" id="finalTrigger" type="button">Последнее сообщение</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="message-popup" id="messagePopup" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
